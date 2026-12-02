@@ -86,7 +86,7 @@ for (const rel of expected) {
   if (!fs.existsSync(path.join(root, rel))) fail(`missing page ${rel}`);
 }
 
-const banned = ['Dunraven', 'example.com', 'lorem ipsum', 'AW-18468606835', 'GT-WP5MN65D'];
+const banned = ['841 Dunraven', 'example.com', 'lorem ipsum', 'AW-18468606835', 'GT-WP5MN65D'];
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, 'utf8');
   const rel = path.relative(root, file);
@@ -151,6 +151,7 @@ if (!robots.includes('https://estesvalleyasphalt.com/sitemap-index.xml')) fail('
 const nav = home;
 if (nav.includes('/service-area/berthoud-co/')) fail('Berthoud is linked from the home page');
 if (!nav.includes('/services/paving/')) fail('home does not link to paving');
+if (!contact.includes('881 Dunraven St')) fail('contact page is missing the confirmed street address');
 
 const paving = fs.readFileSync(path.join(root, 'services/paving/index.html'), 'utf8');
 if (!paving.includes('"@type":"Service"') && !paving.includes('"@type": "Service"')) fail('paving page missing Service schema');

@@ -88,7 +88,7 @@ IDs live in `src/data/analytics` via `src/data/site.ts`. All three are empty, so
 
 ## TODOs that need the client
 
-1. **Street address.** `841 Dunraven St` is stored in `src/data/site.ts` as `streetAddress` with `publishStreetAddress: false`. It appeared only in the old map embed. It is not in the copy, the footer, or structured data. Confirm it before publishing, or replace it with the address that should be public.
+1. **Street address.** Confirmed as **881 Dunraven St, Estes Park, CO 80517** (the old map embed said 841). It is in the footer, contact page, and LocalBusiness schema. The Google link is the Business Profile the client sent.
 2. **Legal name.** “Estes Valley Asphalt LLC” appears in the BBB profile URL, not as visible page text. The site uses “Estes Valley Asphalt.” Confirm the legal name for the privacy policy and footer.
 3. **Owner.** No owner name was published. “Mario” appears only inside the June 2010 testimonial. Do not add a last name unless the client supplies it.
 4. **Year founded.** Only “over 20 years” was published. No founding year is shown.

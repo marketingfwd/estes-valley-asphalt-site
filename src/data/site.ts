@@ -16,12 +16,12 @@ export const business = {
   region: 'CO',
   postalCode: '80517',
   /**
-   * TODO-confirm: 841 Dunraven St appears only in the old Google Maps embed.
-   * It was not written in visible page copy and is not verified. Do not render
-   * this until the client confirms it is a public business address.
+   * Client confirmed the street number is 881 on the Google Business listing.
+   * The old website map embed said 841. The listing and other public profiles
+   * for this phone number use 881 Dunraven St.
    */
-  streetAddress: '841 Dunraven St',
-  publishStreetAddress: false,
+  streetAddress: '881 Dunraven St',
+  publishStreetAddress: true,
   elevation: '7,500 feet',
   experience: 'over 20 years',
   payment: 'Cash or personal check',
@@ -34,7 +34,8 @@ export const business = {
   },
   profiles: {
     facebook: 'https://www.facebook.com/estesvalleyasphalt',
-    google: 'https://maps.app.goo.gl/sfxsomS2iGziwJEx7',
+    google:
+      'https://www.google.com/maps/place/Estes+Valley+Asphalt/data=!4m2!3m1!1s0x0:0xe9bf155dba2a9186',
     yelp: 'https://www.yelp.com/biz/estes-valley-asphalt-estes-park',
     bbb: 'https://www.bbb.org/us/co/estes-park/profile/parking-lot-maintenance/estes-valley-asphalt-llc-0805-46016798',
   },
@@ -62,5 +63,7 @@ export function absoluteUrl(path: string): string {
 }
 
 export function locationLine(): string {
-  return `${business.city}, ${business.region} ${business.postalCode}`;
+  const city = `${business.city}, ${business.region} ${business.postalCode}`;
+  if (!business.publishStreetAddress) return city;
+  return `${business.streetAddress}, ${city}`;
 }
