@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import { services } from '../../data/services';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Services', href: '/services/' },
+];
+
+const description =
+  'Seal coating, crack sealing, striping, patching, cleaning, maintenance, and Estes Park snow removal from Estes Valley Asphalt. Call 970-412-4704.';
+---
+
+<Base title="Asphalt Maintenance Services" description={description} crumbs={crumbs}>
+  <div class="wrap page-hero">
+    <p class="eyebrow">What we do</p>
+    <h1>Estes Valley Asphalt services</h1>
+    <p class="lede">
+      Seal coating, crack filling, striping, and cleaning of existing asphalt, plus patching, paving for driveways and small or medium lots, maintenance, and Estes Park snow removal. We never trade quality for quantity.
+    </p>
+    <div class="cards services" style="margin-top: 1.5rem">
+      {
+        services.map((service) => (
+          <a class="card" href={`/services/${service.slug}/`}>
+            <h2>{service.name}</h2>
+            <p>{service.card}</p>
+            <span class="more">Service details</span>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</Base>

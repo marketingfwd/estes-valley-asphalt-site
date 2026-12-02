@@ -1,0 +1,96 @@
+---
+import Base from '../layouts/Base.astro';
+import { business, locationLine, mailHref, telHref } from '../data/site';
+import { services } from '../data/services';
+import { servingLine } from '../data/cities';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Contact', href: '/contact/' },
+];
+
+const description =
+  'Request a free estimate from Estes Valley Asphalt in Estes Park, CO. Call 970-412-4704 or email estesvalleyasphalt@yahoo.com. Mon–Sat 7AM–5PM.';
+---
+
+<Base title="Contact Estes Valley Asphalt" description={description} crumbs={crumbs} showCta={false}>
+  <div class="wrap page-hero">
+    <p class="eyebrow">Seal and save</p>
+    <h1>Contact Estes Valley Asphalt</h1>
+    <p class="lede">
+      Tell us about the property and what you need. The published promise is a reply within one business day.
+    </p>
+    <div class="split contact-grid" style="margin-top: 1.5rem; align-items: start">
+      <form class="form" method="post" action="/api/contact">
+        <p class="hint">All fields are required except the one labeled for websites, which you should leave blank.</p>
+        <div class="hp" aria-hidden="true">
+          <label for="company_website">Company website</label>
+          <input id="company_website" name="company_website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+        <div class="form-row">
+          <div>
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required maxlength="120" />
+          </div>
+          <div>
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="40" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required maxlength="200" />
+          </div>
+          <div>
+            <label for="service">Service</label>
+            <select id="service" name="service" required>
+              <option value="">Select a service</option>
+              {services.map((service) => <option value={service.slug}>{service.name}</option>)}
+              <option value="not-sure">Not sure yet</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="address">Property address</label>
+          <input id="address" name="address" type="text" autocomplete="street-address" required maxlength="300" />
+        </div>
+        <div>
+          <label for="message">Message</label>
+          <textarea id="message" name="message" required maxlength="4000"></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit">Get a free estimate</button>
+        <p class="hint">
+          By sending this form you agree to be contacted about the estimate. This form does not sign you up for marketing texts.
+          Read the <a href="/privacy-policy/">privacy policy</a> and <a href="/terms/">terms</a>.
+        </p>
+      </form>
+      <dl class="facts">
+        <div>
+          <dt>Phone</dt>
+          <dd><a href={telHref()}>{business.phoneDisplay}</a></dd>
+        </div>
+        <div>
+          <dt>Email</dt>
+          <dd><a href={mailHref()}>{business.email}</a></dd>
+        </div>
+        <div>
+          <dt>Location</dt>
+          <dd>{locationLine()}</dd>
+        </div>
+        <div>
+          <dt>Hours</dt>
+          <dd>Monday–Saturday, 7AM–5PM<br />Sunday, closed</dd>
+        </div>
+        <div>
+          <dt>Payment</dt>
+          <dd>{business.payment}</dd>
+        </div>
+        <div>
+          <dt>Serving</dt>
+          <dd>{servingLine()}, and the surrounding area.</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</Base>

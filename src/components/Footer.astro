@@ -1,0 +1,75 @@
+---
+import { business, locationLine, mailHref, telHref } from '../data/site';
+import { services } from '../data/services';
+import { publishedCities, servingLine } from '../data/cities';
+
+const year = 2026;
+---
+
+<div class="ridge-wrap" aria-hidden="true">
+  <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+    <path
+      fill="currentColor"
+      d="M0 64 90 38 170 54 280 16 390 48 520 12 640 42 760 8 900 40 1040 18 1180 46 1320 22 1440 50 1440 80H0Z"
+    ></path>
+  </svg>
+</div>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-tag">{business.tagline}</p>
+      <p>
+        <a href={telHref()}>{business.phoneDisplay}</a><br />
+        <a href={mailHref()}>{business.email}</a><br />
+        {locationLine()}
+      </p>
+      <p>Serving {servingLine()}, and the surrounding area.</p>
+      <p>{business.hours.summary}</p>
+    </div>
+    <div>
+      <h2>Services</h2>
+      <ul>
+        {
+          services.map((service) => (
+            <li>
+              <a href={`/services/${service.slug}/`}>{service.nav}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div>
+      <h2>Areas</h2>
+      <ul>
+        {
+          publishedCities().map((city) => (
+            <li>
+              <a href={`/service-area/${city.slug}/`}>
+                {city.name}, CO
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div>
+      <h2>Company</h2>
+      <ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/gallery/">Our work</a></li>
+        <li><a href="/reviews/">Reviews</a></li>
+        <li><a href="/faq/">FAQ</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/privacy-policy/">Privacy policy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+        <li><a href={business.profiles.facebook}>Facebook</a></li>
+        <li><a href={business.profiles.google}>Google</a></li>
+        <li><a href={business.profiles.yelp}>Yelp</a></li>
+        <li><a href={business.profiles.bbb}>Better Business Bureau</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap legal">
+    <p>© {year} {business.name}. All rights reserved.</p>
+  </div>
+</footer>

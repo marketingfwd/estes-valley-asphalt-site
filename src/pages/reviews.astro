@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import { reviews } from '../data/reviews';
+import { business } from '../data/site';
+import { reviewNodes } from '../lib/schema';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Reviews', href: '/reviews/' },
+];
+
+const description =
+  'Three Estes Park testimonials for Estes Valley Asphalt, including a driveway repair from June 2010. No star rating is published. Call 970-412-4704.';
+---
+
+<Base title="Testimonials" description={description} crumbs={crumbs} extraSchema={reviewNodes(reviews)}>
+  <div class="wrap page-hero">
+    <p class="eyebrow">Estes Park customers</p>
+    <h1>Testimonials</h1>
+    <div class="prose">
+      <p class="lede">
+        Three notes from Estes Park customers. One describes a driveway repair in June 2010. They are reprinted as written.
+      </p>
+      <p>
+        This page does not show a star rating or a review count, because the site did not publish one. More comments may be on
+        <a href={business.profiles.google}>Google</a>,
+        <a href={business.profiles.yelp}>Yelp</a>, or
+        <a href={business.profiles.facebook}>Facebook</a>.
+      </p>
+    </div>
+    <div class="quotes">
+      {
+        reviews.map((review) => (
+          <figure class="quote">
+            <blockquote>
+              <p>{review.quote}</p>
+            </blockquote>
+            <figcaption>
+              {review.name}, {review.place}
+              {review.note ? ` — ${review.note}` : ''}
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</Base>

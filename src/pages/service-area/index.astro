@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import { publishedCities, servingLine } from '../../data/cities';
+import { business, telHref } from '../../data/site';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Service area', href: '/service-area/' },
+];
+
+const description =
+  'Estes Valley Asphalt serves Estes Park, Loveland, Fort Collins, and Greeley with asphalt maintenance and paving for driveways and small lots. Call 970-412-4704.';
+---
+
+<Base title="Northern Colorado Service Area" description={description} crumbs={crumbs}>
+  <div class="wrap page-hero">
+    <p class="eyebrow">Northern Colorado</p>
+    <h1>Asphalt maintenance and paving areas</h1>
+    <div class="prose">
+      <p class="lede">
+        Estes Valley Asphalt maintains existing asphalt and paves residential driveways, small and medium parking lots, and similar local jobs. High-altitude weather, freeze-thaw, UV, and winter are the conditions the service-area page gives for Larimer and Weld Counties.
+      </p>
+      <p>
+        The crew is based in Estes Park. The cities below are the ones with a real page. Each page is about that place — elevation, paving, and snow in Estes Park; driveway and lot work in Loveland; traffic and striping in Fort Collins; potholes and re-striping in Greeley — not a copy of the same paragraph with the city name swapped.
+      </p>
+      <p>Serving {servingLine()}, and the surrounding area. Call <a href={telHref()}>{business.phoneDisplay}</a>.</p>
+    </div>
+    <div class="cards" style="margin-top: 1.5rem">
+      {
+        publishedCities().map((city) => (
+          <a class="card" href={`/service-area/${city.slug}/`}>
+            <h2>
+              {city.name}, CO
+            </h2>
+            <p>{city.card}</p>
+            <span class="more">{city.region}</span>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</Base>
