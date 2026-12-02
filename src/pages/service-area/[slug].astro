@@ -1,0 +1,110 @@
+---
+import Base from '../../layouts/Base.astro';
+import Actions from '../../components/Actions.astro';
+import Photo from '../../components/Photo.astro';
+import { cities, getCity, publishedCities } from '../../data/cities';
+import { getService } from '../../data/services';
+import { shot } from '../../data/gallery';
+
+export function getStaticPaths() {
+  return cities.map((city) => ({ params: { slug: city.slug } }));
+}
+
+const { slug } = Astro.params;
+if (!slug) throw new Error('Missing city');
+const city = getCity(slug);
+const others = publishedCities().filter((item) => item.slug !== city.slug);
+const driveway = city.slug === 'estes-park-co' ? shot('seal-after') : null;
+const snow = city.slug === 'estes-park-co' ? shot('snow-home') : null;
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Service area', href: '/service-area/' },
+  { name: `${city.name}, CO`, href: `/service-area/${city.slug}/` },
+];
+---
+
+<Base title={city.title} description={city.description} crumbs={crumbs} noindex={!city.published}>
+  <article class="wrap page-hero">
+    <p class="eyebrow">{city.region}</p>
+    <h1>{city.h1}</h1>
+    {
+      !city.published && (
+        <p class="draft-banner" role="note">
+          <strong>Draft — not in the menu or sitemap.</strong>
+          Berthoud is named on the old site and is not confirmed as a market to advertise. TODO: confirm before publishing this page.
+        </p>
+      )
+    }
+    <p class="lede">{city.lede}</p>
+    <Actions />
+    {
+      driveway && (
+        <figure class:list={['hero-figure', { 'is-small': driveway.src.width < 500 }]} style="margin-top: 1.5rem">
+          <Photo src={driveway.src} alt={driveway.alt} sizes="(min-width: 800px) 36rem, 100vw" widths={[250]} />
+          <figcaption>{driveway.caption} Shown small because this is the size of the published file.</figcaption>
+        </figure>
+      )
+    }
+    <div class="prose">
+      {
+        city.sections.map((section) => (
+          <section>
+            <h2>{section.heading}</h2>
+            {section.paragraphs.map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+          </section>
+        ))
+      }
+      <h2>Properties named for {city.name}</h2>
+      <ul>
+        {city.propertyTypes.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+      <h2>Services to ask about here</h2>
+      <ul>
+        {
+          city.serviceSlugs.map((serviceSlug) => {
+            const service = getService(serviceSlug);
+            return (
+              <li>
+                <a href={`/services/${service.slug}/`}>{service.name}</a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </div>
+    {
+      snow && (
+        <figure class="hero-figure">
+          <Photo
+            src={snow.src}
+            alt={snow.alt}
+            sizes="(min-width: 800px) 40rem, 100vw"
+            widths={[480, 768, 1200]}
+          />
+          <figcaption>{snow.caption}</figcaption>
+        </figure>
+      )
+    }
+    {
+      others.length > 0 && (
+        <div class="prose">
+          <h2>Other areas</h2>
+          <ul>
+            {others.map((item) => (
+              <li>
+                <a href={`/service-area/${item.slug}/`}>
+                  {item.name}, CO
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+  </article>
+</Base>

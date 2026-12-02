@@ -1,0 +1,7 @@
+# Cloudflare Pages. The dashboard build should use:
+#   Build command: npm run build
+#   Output directory: dist
+# Pages Functions in /functions are deployed alongside dist.
+name = "estes-valley-asphalt"
+compatibility_date = "2026-12-02"
+pages_build_output_dir = "dist"

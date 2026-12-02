@@ -1,0 +1,89 @@
+---
+import logo from '../assets/brand/logo.svg';
+import { business, telHref } from '../data/site';
+import { services } from '../data/services';
+import { publishedCities } from '../data/cities';
+
+const path = Astro.url.pathname;
+const current = (href: string) => (path === href ? 'page' : undefined);
+const servicesOpen = path.startsWith('/services');
+const areasOpen = path.startsWith('/service-area');
+---
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="logo" href="/">
+      <img src={logo.src} width={logo.width} height={logo.height} alt="Estes Valley Asphalt, home" />
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+      Menu
+    </button>
+    <nav id="site-nav" class="nav" aria-label="Primary">
+      <a href="/about/" aria-current={current('/about/')}>About</a>
+      <details class="nav-drop" data-section={servicesOpen ? 'current' : undefined}>
+        <summary>Services</summary>
+        <ul>
+          <li><a href="/services/" aria-current={current('/services/')}>All services</a></li>
+          {
+            services.map((service) => (
+              <li>
+                <a href={`/services/${service.slug}/`} aria-current={current(`/services/${service.slug}/`)}>
+                  {service.nav}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </details>
+      <details class="nav-drop" data-section={areasOpen ? 'current' : undefined}>
+        <summary>Service area</summary>
+        <ul>
+          <li><a href="/service-area/" aria-current={current('/service-area/')}>All areas</a></li>
+          {
+            publishedCities().map((city) => (
+              <li>
+                <a href={`/service-area/${city.slug}/`} aria-current={current(`/service-area/${city.slug}/`)}>
+                  {city.name}, CO
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </details>
+      <a href="/gallery/" aria-current={current('/gallery/')}>Our work</a>
+      <a href="/reviews/" aria-current={current('/reviews/')}>Reviews</a>
+      <a href="/faq/" aria-current={current('/faq/')}>FAQ</a>
+      <a href="/contact/" aria-current={current('/contact/')}>Contact</a>
+    </nav>
+    <div class="header-cta">
+      <a class="header-phone" href={telHref()}>{business.phoneDisplay}</a>
+      <a class="btn btn-primary" href="/contact/">Get a free estimate</a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const button = document.querySelector('[data-nav-toggle]');
+  const nav = document.querySelector('#site-nav');
+  if (button instanceof HTMLButtonElement && nav) {
+    const close = () => {
+      nav.classList.remove('is-open');
+      button.setAttribute('aria-expanded', 'false');
+    };
+    button.addEventListener('click', () => {
+      const open = nav.classList.toggle('is-open');
+      button.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') close();
+    });
+    nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', close));
+  }
+
+  const selected = new URLSearchParams(location.search).get('service');
+  const field = document.querySelector('#service');
+  if (selected && field instanceof HTMLSelectElement) {
+    if ([...field.options].some((option) => option.value === selected)) field.value = selected;
+  }
+</script>
