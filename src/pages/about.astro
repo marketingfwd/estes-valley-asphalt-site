@@ -1,7 +1,6 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import { business } from '../data/site';
 import { services } from '../data/services';
 import { servingLine } from '../data/cities';
 import nextdoor from '../assets/awards/nextdoor-2025-faves-winner.png';
@@ -13,7 +12,7 @@ const crumbs = [
 ];
 
 const description =
-  'Locally owned Estes Park asphalt maintenance company with over 20 years at 7,500 feet. BBB A+ as published, residential and commercial. Call 970-412-4704.';
+  'Locally owned Estes Park asphalt maintenance company with over 20 years at 7,500 feet. Residential and commercial. Call 970-412-4704.';
 ---
 
 <Base title="About Estes Valley Asphalt" description={description} crumbs={crumbs}>
@@ -26,10 +25,7 @@ const description =
       </p>
       <h2>The climate the work is built for</h2>
       <p>
-        Operating at 7,500 feet, local roads, driveways, and commercial lots face extreme freeze-thaw cycles, relentless UV exposure, and intense winter weather. The company is locally owned. It describes itself as backed by an A+ rating from the Better Business Bureau, and the work as reliable, affordable, and prompt pavement preservation.
-      </p>
-      <p>
-        <a href={business.profiles.bbb}>Better Business Bureau profile</a>
+        Operating at 7,500 feet, local roads, driveways, and commercial lots face extreme freeze-thaw cycles, relentless UV exposure, and intense winter weather. The company is locally owned, and the work is reliable, affordable, and prompt pavement preservation.
       </p>
       <h2>Homes, resorts, and commercial lots</h2>
       <p>

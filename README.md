@@ -89,7 +89,7 @@ IDs live in `src/data/analytics` via `src/data/site.ts`. All three are empty, so
 ## TODOs that need the client
 
 1. **Street address.** Confirmed as **881 Dunraven St, Estes Park, CO 80517** (the old map embed said 841). It is in the footer, contact page, and LocalBusiness schema. The Google link is the Business Profile the client sent.
-2. **Legal name.** “Estes Valley Asphalt LLC” appears in the BBB profile URL, not as visible page text. The site uses “Estes Valley Asphalt.” Confirm the legal name for the privacy policy and footer.
+2. **Legal name.** The site uses “Estes Valley Asphalt.” Confirm the legal name for the privacy policy and footer before adding a legal-entity suffix.
 3. **Owner.** No owner name was published. “Mario” appears only inside the June 2010 testimonial. Do not add a last name unless the client supplies it.
 4. **Year founded.** Only “over 20 years” was published. No founding year is shown.
 5. **License numbers.** None were published. None are shown.
@@ -100,7 +100,7 @@ IDs live in `src/data/analytics` via `src/data/site.ts`. All three are empty, so
 10. **Other towns.** Lyons, Allenspark, and any other towns were not on the nav. They were not added.
 11. **Snow-removal area.** The snow page is written for Estes Park and the Estes Valley. Other cities tell visitors to ask. Confirm the real plow area.
 12. **Payment.** The contact page repeats “Cash or personal check,” which is all the old contact page listed. Confirm cards, invoices, or anything else.
-13. **Awards and BBB.** Nextdoor 2025 Neighborhood Faves, BusinessRate Top 3 in Larimer County (badge dated November 2025), and the published BBB A+ claim are shown and linked where a URL existed. Confirm they are still accurate.
+13. **Awards.** Nextdoor 2025 Neighborhood Faves and BusinessRate Top 3 in Larimer County (badge dated November 2025) are shown. Confirm they are still accurate. The BBB link and A+ wording were removed from the site at the client’s request.
 14. **Reviews.** Only three testimonials were published, all Estes Park, one from June 2010. No star rating was added. Send newer quotes if they should replace these.
 15. **Analytics.** Fill `ga4MeasurementId`, and confirm before filling `googleAdsId` (`AW-18468606835`) and `googleTagId` (`GT-WP5MN65D`).
 16. **Form delivery.** Set `CONTACT_WEBHOOK_URL`. Say whether GoHighLevel / LeadConnector should stay the destination.

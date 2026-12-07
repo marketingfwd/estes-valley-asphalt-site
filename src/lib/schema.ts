@@ -55,7 +55,7 @@ export function localBusinessNode() {
       },
     ],
     paymentAccepted: business.payment,
-    sameAs: [business.profiles.facebook, business.profiles.google, business.profiles.yelp, business.profiles.bbb],
+    sameAs: [business.profiles.facebook, business.profiles.google, business.profiles.yelp],
     knowsAbout: [
       'Asphalt seal coating',
       'Crack sealing',

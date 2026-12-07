@@ -37,7 +37,6 @@ export const business = {
     google:
       'https://www.google.com/maps/place/Estes+Valley+Asphalt/data=!4m2!3m1!1s0x0:0xe9bf155dba2a9186',
     yelp: 'https://www.yelp.com/biz/estes-valley-asphalt-estes-park',
-    bbb: 'https://www.bbb.org/us/co/estes-park/profile/parking-lot-maintenance/estes-valley-asphalt-llc-0805-46016798',
   },
 };
 

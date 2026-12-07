@@ -1,13 +1,11 @@
 ---
 import logo from '../assets/brand/logo.svg';
-import { business, telHref } from '../data/site';
+import { telHref } from '../data/site';
 import { services } from '../data/services';
-import { publishedCities } from '../data/cities';
 
 const path = Astro.url.pathname;
 const current = (href: string) => (path === href ? 'page' : undefined);
-const servicesOpen = path.startsWith('/services');
-const areasOpen = path.startsWith('/service-area');
+const servicesCurrent = path.startsWith('/services') ? 'page' : undefined;
 ---
 
 <a class="skip" href="#main">Skip to content</a>
@@ -21,10 +19,18 @@ const areasOpen = path.startsWith('/service-area');
     </button>
     <nav id="site-nav" class="nav" aria-label="Primary">
       <a href="/about/" aria-current={current('/about/')}>About</a>
-      <details class="nav-drop" data-section={servicesOpen ? 'current' : undefined}>
-        <summary>Services</summary>
-        <ul>
-          <li><a href="/services/" aria-current={current('/services/')}>All services</a></li>
+      <div class="nav-drop" data-services>
+        <button
+          type="button"
+          class="nav-drop-btn"
+          id="services-btn"
+          aria-expanded="false"
+          aria-controls="services-menu"
+          aria-current={servicesCurrent}
+        >
+          Services
+        </button>
+        <ul id="services-menu" class="nav-menu" hidden>
           {
             services.map((service) => (
               <li>
@@ -35,50 +41,96 @@ const areasOpen = path.startsWith('/service-area');
             ))
           }
         </ul>
-      </details>
-      <details class="nav-drop" data-section={areasOpen ? 'current' : undefined}>
-        <summary>Service area</summary>
-        <ul>
-          <li><a href="/service-area/" aria-current={current('/service-area/')}>All areas</a></li>
-          {
-            publishedCities().map((city) => (
-              <li>
-                <a href={`/service-area/${city.slug}/`} aria-current={current(`/service-area/${city.slug}/`)}>
-                  {city.name}, CO
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </details>
-      <a href="/gallery/" aria-current={current('/gallery/')}>Our work</a>
-      <a href="/reviews/" aria-current={current('/reviews/')}>Reviews</a>
-      <a href="/faq/" aria-current={current('/faq/')}>FAQ</a>
+      </div>
       <a href="/contact/" aria-current={current('/contact/')}>Contact</a>
+      <a class="header-phone" href={telHref()}>(970) 412-4704</a>
+      <a class="btn btn-primary" href="/contact/">Get a Free Estimate</a>
     </nav>
-    <div class="header-cta">
-      <a class="header-phone" href={telHref()}>{business.phoneDisplay}</a>
-      <a class="btn btn-primary" href="/contact/">Get a free estimate</a>
-    </div>
   </div>
 </header>
 
 <script>
   const button = document.querySelector('[data-nav-toggle]');
   const nav = document.querySelector('#site-nav');
+  const drop = document.querySelector('[data-services]');
+  const servicesButton = document.querySelector('#services-btn');
+  const servicesMenu = document.querySelector('#services-menu');
+  const desktop = window.matchMedia('(min-width: 1100px)');
+
+  const closeMenu = () => {
+    if (!(button instanceof HTMLButtonElement) || !nav) return;
+    nav.classList.remove('is-open');
+    button.setAttribute('aria-expanded', 'false');
+  };
+
   if (button instanceof HTMLButtonElement && nav) {
-    const close = () => {
-      nav.classList.remove('is-open');
-      button.setAttribute('aria-expanded', 'false');
-    };
     button.addEventListener('click', () => {
       const open = nav.classList.toggle('is-open');
       button.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') close();
+      if (event.key === 'Escape') closeMenu();
     });
-    nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', close));
+    nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
+  }
+
+  if (drop instanceof HTMLElement && servicesButton instanceof HTMLButtonElement && servicesMenu instanceof HTMLElement) {
+    const setServices = (open: boolean) => {
+      servicesButton.setAttribute('aria-expanded', open ? 'true' : 'false');
+      servicesMenu.hidden = !open;
+      drop.classList.toggle('is-open', open);
+    };
+
+    drop.addEventListener('mouseenter', () => {
+      if (desktop.matches) setServices(true);
+    });
+    drop.addEventListener('mouseleave', () => {
+      if (desktop.matches) setServices(false);
+    });
+    servicesButton.addEventListener('click', () => {
+      setServices(servicesButton.getAttribute('aria-expanded') !== 'true');
+    });
+    servicesButton.addEventListener('focus', () => {
+      if (desktop.matches) setServices(true);
+    });
+    servicesButton.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        setServices(true);
+        servicesMenu.querySelector('a')?.focus();
+      }
+      if (event.key === 'Escape') {
+        setServices(false);
+      }
+    });
+    servicesMenu.addEventListener('keydown', (event) => {
+      const links = [...servicesMenu.querySelectorAll('a')];
+      const index = links.indexOf(document.activeElement as HTMLAnchorElement);
+      if (event.key === 'Escape') {
+        setServices(false);
+        servicesButton.focus();
+      }
+      if (event.key === 'ArrowDown' && index >= 0) {
+        event.preventDefault();
+        links[Math.min(index + 1, links.length - 1)]?.focus();
+      }
+      if (event.key === 'ArrowUp' && index >= 0) {
+        event.preventDefault();
+        if (index === 0) servicesButton.focus();
+        else links[index - 1]?.focus();
+      }
+    });
+    drop.addEventListener('focusout', (event) => {
+      const next = event.relatedTarget;
+      if (!(next instanceof Node) || !drop.contains(next)) setServices(false);
+    });
+    document.addEventListener('click', (event) => {
+      if (event.target instanceof Node && !drop.contains(event.target)) setServices(false);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') setServices(false);
+    });
+    desktop.addEventListener('change', () => setServices(false));
   }
 
   const selected = new URLSearchParams(location.search).get('service');
