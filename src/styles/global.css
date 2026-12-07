@@ -285,6 +285,26 @@ li + li {
   color: var(--plum);
 }
 
+.nav > a.header-estimate {
+  background: #4c107d;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 0.65rem 1.15rem;
+  border-radius: 0.45rem;
+}
+
+.nav > a.header-estimate:hover,
+.nav > a.header-estimate:focus-visible {
+  background: #3a0c61;
+  color: #ffffff;
+}
+
+.nav > a.header-estimate:focus-visible {
+  outline: 3px solid #1c1422;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px #ffbc7d;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
