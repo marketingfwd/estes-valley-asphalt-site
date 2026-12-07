@@ -1,0 +1,83 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CtaBand from '../components/CtaBand.astro';
+import StickyCall from '../components/StickyCall.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Analytics from '../components/Analytics.astro';
+import { business, absoluteUrl } from '../data/site';
+import { breadcrumbNode, graph, localBusinessNode, type Crumb } from '../lib/schema';
+
+interface Props {
+  title: string;
+  description: string;
+  crumbs?: Crumb[];
+  extraSchema?: unknown[];
+  noindex?: boolean;
+  service?: string;
+  showCta?: boolean;
+}
+
+const {
+  title,
+  description,
+  crumbs = [],
+  extraSchema = [],
+  noindex = false,
+  service,
+  showCta = true,
+} = Astro.props;
+
+const canonical = absoluteUrl(Astro.url.pathname);
+const ogImage = absoluteUrl('/og.jpg');
+const fullTitle = title.includes(business.name) ? title : `${title} | ${business.name}`;
+const schema = graph([
+  localBusinessNode(),
+  ...(crumbs.length > 0 ? [breadcrumbNode(crumbs)] : []),
+  ...extraSchema,
+]);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#4C107D" />
+    <link rel="icon" href="/icons/favicon-32.jpg" type="image/jpeg" sizes="32x32" />
+    <link rel="icon" href="/icons/favicon-192.jpg" type="image/jpeg" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.jpg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={business.name} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Estes Valley Asphalt plow truck clearing snow beside a mountain lodge." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <slot name="head" />
+    <script type="application/ld+json" set:html={schema} />
+    <Analytics />
+  </head>
+  <body>
+    <Header />
+    {crumbs.length > 0 && <Breadcrumbs crumbs={crumbs} />}
+    <main id="main">
+      <slot />
+    </main>
+    {showCta && <CtaBand service={service} />}
+    <Footer />
+    <StickyCall />
+  </body>
+</html>

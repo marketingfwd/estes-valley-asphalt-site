@@ -1,0 +1,97 @@
+---
+import Base from '../../layouts/Base.astro';
+import Actions from '../../components/Actions.astro';
+import Photo from '../../components/Photo.astro';
+import FaqList from '../../components/FaqList.astro';
+import { services, getService, servicePath } from '../../data/services';
+import { publishedCities } from '../../data/cities';
+import { faqsById } from '../../data/faqs';
+import { faqNode, serviceNode } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return services.map((service) => ({ params: { slug: service.slug } }));
+}
+
+const { slug } = Astro.params;
+if (!slug) throw new Error('Missing service');
+const service = getService(slug);
+const relatedFaqs = faqsById(service.faqIds);
+const areas = service.area === 'estes-park' ? publishedCities().filter((city) => city.slug === 'estes-park-co') : publishedCities();
+const others = services.filter((item) => item.slug !== service.slug);
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Services', href: '/services/' },
+  { name: service.name, href: servicePath(service.slug) },
+];
+---
+
+<Base
+  title={service.title}
+  description={service.description}
+  crumbs={crumbs}
+  service={service.slug}
+  extraSchema={[serviceNode(service), faqNode(relatedFaqs)]}
+>
+  <article class="wrap page-hero">
+    <p class="eyebrow">Services</p>
+    <h1>{service.h1}</h1>
+    <p class="lede">{service.lede}</p>
+    <Actions service={service.slug} />
+    {
+      service.photo && (
+        <figure class="hero-figure" style="margin-top: 1.5rem">
+          <Photo
+            src={service.photo.src}
+            alt={service.photo.alt}
+            sizes="(min-width: 900px) 68ch, 100vw"
+            widths={[480, 768, 1024, 1200]}
+            priority={true}
+          />
+          <figcaption>{service.photo.caption}</figcaption>
+        </figure>
+      )
+    }
+    <div class="prose">
+      {
+        service.sections.map((section) => (
+          <section>
+            <h2>{section.heading}</h2>
+            {section.paragraphs.map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+            {section.list && (
+              <ul>
+                {section.list.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ))
+      }
+      <h2>Where this work is described</h2>
+      <ul>
+        {
+          areas.map((city) => (
+            <li>
+              <a href={`/service-area/${city.slug}/`}>
+                {city.name}, CO
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <h2>Questions</h2>
+    </div>
+    <FaqList items={relatedFaqs} />
+    <div class="prose">
+      <h2>Other services</h2>
+      <ul>
+        {others.map((item) => (
+          <li><a href={servicePath(item.slug)}>{item.name}</a></li>
+        ))}
+      </ul>
+    </div>
+  </article>
+</Base>

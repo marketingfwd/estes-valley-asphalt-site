@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import { business, mailHref, telHref } from '../data/site';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Terms', href: '/terms/' },
+];
+
+const description =
+  'Draft terms for the Estes Valley Asphalt website. Estimates are requests for contact, not a priced contract. Not legally approved.';
+---
+
+<Base title="Terms of Use" description={description} crumbs={crumbs}>
+  <article class="wrap page-hero prose">
+    <p class="draft-banner" role="note">
+      <strong>TODO for review — draft, not legal advice.</strong>
+      Starter terms for the Estes Valley Asphalt website. They have not been approved by the business or an attorney. The previous site had no terms page, and the old forms linked “Terms of Service” to a placeholder address.
+    </p>
+    <h1>Terms of use</h1>
+    <p>Draft prepared December 2, 2026. Not approved.</p>
+    <h2>Using this website</h2>
+    <p>
+      You may read this site and use the phone number, email address, and estimate form to ask {business.name} about pavement maintenance or Estes Park snow removal. Do not use the form to send anything unrelated, unlawful, or misleading.
+    </p>
+    <h2>Estimates are not a contract</h2>
+    <p>
+      Submitting the form, or calling {business.phoneDisplay}, is a request for the company to contact you. It is not an agreement to do the work, and it is not a price. No prices are published on this site. Snow removal, when it is offered, is quoted per property because length, slope, surface, walkways, and access change the work. A flat rate applies only after that quote exists, and only as the snow-removal page describes it.
+    </p>
+    <h2>What the site is describing</h2>
+    <p>
+      The pages describe maintenance of existing asphalt — seal coating, crack sealing, patching of failed sections, striping, cleaning, and repair — paving for residential driveways, small and medium parking lots, and similar local jobs, and snow removal written for Estes Park and the Estes Valley. They are not an engineering report on your pavement. Paving prices, material specifications, and a written warranty are not published here.
+    </p>
+    <h2>No warranty is stated on this website</h2>
+    <p>
+      The previous site did not publish a written workmanship warranty. This site does not add one. Any warranty would have to be in a written agreement for a specific job. TODO: if a warranty exists, replace this section with its real terms.
+    </p>
+    <h2>Insurance</h2>
+    <p>
+      The snow-removal page says the company is fully insured. A policy number was not published. TODO: confirm the insurance statement and whether it should appear beyond snow removal.
+    </p>
+    <h2>Photos and trademarks</h2>
+    <p>
+      Job photos and the wordmark are used as assets from the previous site. Award badges for Nextdoor 2025 Neighborhood Faves and BusinessRate Top 3 in Larimer County are shown because they were published there. TODO: confirm the company still has the right to use each photo and badge, and that the awards are current. Nextdoor and BusinessRate are their own marks.
+    </p>
+    <h2>Liability</h2>
+    <p>
+      TODO for counsel: add a limitation of liability and a governing-law clause the company is willing to stand behind. This draft does not invent a damages cap or a venue. The business is described as located in {business.city}, {business.region}.
+    </p>
+    <h2>Contact</h2>
+    <p>
+      <a href={telHref()}>{business.phoneDisplay}</a><br />
+      <a href={mailHref()}>{business.email}</a>
+    </p>
+  </article>
+</Base>

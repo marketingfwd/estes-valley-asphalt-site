@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import { business, mailHref } from '../data/site';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Privacy policy', href: '/privacy-policy/' },
+];
+
+const description =
+  'Draft privacy policy for the Estes Valley Asphalt website. It describes the estimate form and has not been legally approved.';
+---
+
+<Base title="Privacy Policy" description={description} crumbs={crumbs}>
+  <article class="wrap page-hero prose">
+    <p class="draft-banner" role="note">
+      <strong>TODO for review — draft, not legal advice.</strong>
+      This is starter text for Estes Valley Asphalt. It has not been approved by the business or an attorney. Replace it before launch. The previous contact forms linked their privacy text to a placeholder address, not a real policy.
+    </p>
+    <h1>Privacy policy</h1>
+    <p>Draft prepared December 2, 2026. Not approved.</p>
+    <h2>Who this draft is for</h2>
+    <p>
+      This draft describes the website at {business.origin.replace('https://', '')}, operated by {business.name} of {business.city}, {business.region} {business.postalCode}. TODO: confirm the legal name before publishing it. A legal-entity suffix was not used as visible page text on the previous site, so it is not stated here as fact.
+    </p>
+    <h2>What the estimate form collects</h2>
+    <p>If you submit the estimate form, it asks for:</p>
+    <ul>
+      <li>Name</li>
+      <li>Phone number</li>
+      <li>Email address</li>
+      <li>Property address</li>
+      <li>The service you select</li>
+      <li>Your message</li>
+    </ul>
+    <p>
+      TODO: connect the form to a delivery target (the previous site used GoHighLevel / LeadConnector). Until that target is set, the form tells you the message was not sent and asks you to call or email. Do not assume a submission is stored.
+    </p>
+    <p>
+      The form is meant to be used to reply about an estimate. The published reply time is within one business day. This form does not include a marketing-text or appointment-text consent checkbox. The old widgets did, and those checkboxes pointed at a placeholder policy address. This site does not enroll you in SMS marketing.
+    </p>
+    <h2>How you can reach the company without the form</h2>
+    <p>
+      Phone {business.phoneDisplay}. Email <a href={mailHref()}>{business.email}</a>. TODO: confirm that this Yahoo address is still the mailbox the company wants on the site.
+    </p>
+    <h2>Cookies and analytics</h2>
+    <p>
+      TODO: analytics IDs are blank on purpose. The previous site loaded a Google Site Kit tag and a Google Ads tag. No GA4 measurement ID was found in the page source. The old tag IDs are recorded in the project README and are not loaded here. If tags are enabled later, they load after the page has finished loading, and this section needs a real description of what is collected and how to opt out.
+    </p>
+    <h2>Sharing</h2>
+    <p>
+      TODO for the client and for counsel: say whether estimate details are shared with a CRM, an email host, or anyone else, and whether personal information is sold. Do not leave a guessed “we never sell data” claim in the live policy unless it is true.
+    </p>
+    <h2>How long information is kept</h2>
+    <p>TODO: state a retention period once the delivery target exists. This draft does not invent one.</p>
+    <h2>Children</h2>
+    <p>The site is a pavement-maintenance business site. It is not directed at children.</p>
+    <h2>Changes</h2>
+    <p>Replace this draft in full when the real policy is approved, and put the approval date at the top.</p>
+  </article>
+</Base>

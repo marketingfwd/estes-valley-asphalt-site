@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import { gallery, galleryGroups } from '../data/gallery';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Our work', href: '/gallery/' },
+];
+
+const description =
+  'Job photos from Estes Valley Asphalt: seal coating, crack sealing, accessible-stall striping, and Estes Park snow removal. Call 970-412-4704.';
+---
+
+<Base title="Our Work" description={description} crumbs={crumbs}>
+  <div class="wrap page-hero">
+    <p class="eyebrow">Photos</p>
+    <h1>Our work</h1>
+    <div class="prose">
+      <p class="lede">
+        These are the job photos published on the previous Estes Valley Asphalt site: seal coating, crack sealing, striping, and snow removal. A few of the before-and-after frames were saved at a very small size, so they are shown at that size instead of blown up.
+      </p>
+    </div>
+    {
+      galleryGroups.map((group) => (
+        <section class="section" style="padding-top: 1.5rem">
+          <h2>{group}</h2>
+          <div class="gallery">
+            {gallery
+              .filter((item) => item.group === group)
+              .map((item) => (
+                <figure class:list={['shot', { 'is-small': item.src.width < 400 }]}>
+                  <Photo
+                    src={item.src}
+                    alt={item.alt}
+                    sizes={item.src.width < 400 ? '250px' : '(min-width: 960px) 30vw, (min-width: 700px) 45vw, 100vw'}
+                    widths={item.src.width < 400 ? [item.src.width] : [480, 768, 1024, 1200]}
+                  />
+                  <figcaption class="caption">{item.caption}</figcaption>
+                </figure>
+              ))}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+</Base>

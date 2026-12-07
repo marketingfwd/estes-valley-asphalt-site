@@ -1,0 +1,75 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { services } from '../data/services';
+import { servingLine } from '../data/cities';
+import nextdoor from '../assets/awards/nextdoor-2025-faves-winner.png';
+import businessrate from '../assets/awards/businessrate-top-3-larimer-county.png';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'About', href: '/about/' },
+];
+
+const description =
+  'Locally owned Estes Park asphalt maintenance company with over 20 years at 7,500 feet. Residential and commercial. Call 970-412-4704.';
+---
+
+<Base title="About Estes Valley Asphalt" description={description} crumbs={crumbs}>
+  <article class="wrap page-hero">
+    <p class="eyebrow">Estes Park, Colorado</p>
+    <h1>About Estes Valley Asphalt</h1>
+    <div class="prose">
+      <p class="lede">
+        Founded in Estes Park, Estes Valley Asphalt brings over 20 years of hands-on local experience to protecting, maintaining, and restoring high-altitude pavement.
+      </p>
+      <h2>The climate the work is built for</h2>
+      <p>
+        Operating at 7,500 feet, local roads, driveways, and commercial lots face extreme freeze-thaw cycles, relentless UV exposure, and intense winter weather. The company is locally owned, and the work is reliable, affordable, and prompt pavement preservation.
+      </p>
+      <h2>Homes, resorts, and commercial lots</h2>
+      <p>
+        Whether you are a homeowner who needs a steep driveway seal coated, or a resort manager preparing a parking lot for tourist season, the published standard is the same: never trade quality for quantity.
+      </p>
+      <ul>
+        {
+          [
+            'Seal coating and surface protection',
+            'Hot-pour crack sealing and repair',
+            'Asphalt patching and restoration of failed sections',
+            'Paving for residential driveways and small or medium lots',
+            'Parking-lot striping and ADA markings',
+            'Surface cleaning and seasonal maintenance',
+            'Snow removal in Estes Park when snow reaches 4 inches',
+          ].map((item) => <li>{item}</li>)
+        }
+      </ul>
+      <h2>From Estes Park into Northern Colorado</h2>
+      <p>
+        From Estes Park, the crew and the mountain equipment they describe also work in {servingLine()}. The properties named on the about page are residential driveways, HOAs, retail plazas, and commercial lots. The goal they publish is asphalt that stays safe, smooth, and protected.
+      </p>
+      <p>An owner’s name, a founding year, and a license number were not published. “Over 20 years” is the experience claim the site actually makes.</p>
+      <h2>Recognition</h2>
+      <p>
+        Nextdoor 2025 Neighborhood Faves, and BusinessRate Top 3 asphalt contractor in Larimer County. The BusinessRate badge cites Google reviews as of November 2025. No star rating or review count is added on this site.
+      </p>
+    </div>
+    <div class="badges">
+      <Image src={nextdoor} alt="Nextdoor 2025 Neighborhood Faves badge" width={160} height={160} layout="fixed" format="webp" />
+      <Image
+        src={businessrate}
+        alt="BusinessRate 2025 Top 3 asphalt contractor badge for Larimer County, Colorado"
+        width={140}
+        height={175}
+        layout="fixed"
+        format="webp"
+      />
+    </div>
+    <h2>Services</h2>
+    <ul>
+      {services.map((service) => (
+        <li><a href={`/services/${service.slug}/`}>{service.name}</a></li>
+      ))}
+    </ul>
+  </article>
+</Base>

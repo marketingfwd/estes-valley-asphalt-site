@@ -1,0 +1,69 @@
+# Estes Valley Asphalt — 301s from the WordPress site.
+# HTTP→HTTPS cannot be fixed here if the edge returns 500 before Pages
+# sees the request. Turn on "Always Use HTTPS" in Cloudflare. See README.
+#
+# Anchor links such as /asphalt-services/#SEALCOATING, #CRACKSEALING,
+# #STRIPING, #PATCHING, #CLEANING, and #MAINTENANCEandREPAIR lose the
+# fragment at the server. Redirecting the base page covers them.
+
+https://www.estesvalleyasphalt.com/* https://estesvalleyasphalt.com/:splat 301
+http://www.estesvalleyasphalt.com/* https://estesvalleyasphalt.com/:splat 301
+http://estesvalleyasphalt.com/* https://estesvalleyasphalt.com/:splat 301
+
+/about-us /about/ 301
+/about-us/ /about/ 301
+
+/asphalt-services /services/ 301
+/asphalt-services/ /services/ 301
+/asphalt-services/snow-removal /services/snow-removal/ 301
+/asphalt-services/snow-removal/ /services/snow-removal/ 301
+
+/testimonials /reviews/ 301
+/testimonials/ /reviews/ 301
+
+/contact-us /contact/ 301
+/contact-us/ /contact/ 301
+
+/seal-coating-in-estes-park-co /services/seal-coating/ 301
+/seal-coating-in-estes-park-co/ /services/seal-coating/ 301
+/crack-sealing-in-estes-park-co /services/crack-sealing/ 301
+/crack-sealing-in-estes-park-co/ /services/crack-sealing/ 301
+/asphalt-patching-in-estes-park-co /services/pavement-patching/ 301
+/asphalt-patching-in-estes-park-co/ /services/pavement-patching/ 301
+
+/asphalt-sealcoating-services-in-fort-collins-co /services/seal-coating/ 301
+/asphalt-sealcoating-services-in-fort-collins-co/ /services/seal-coating/ 301
+/crack-sealing-in-fort-collins-co /services/crack-sealing/ 301
+/crack-sealing-in-fort-collins-co/ /services/crack-sealing/ 301
+/asphalt-striping-in-fort-collins-co /services/pavement-striping/ 301
+/asphalt-striping-in-fort-collins-co/ /services/pavement-striping/ 301
+# Linked from the old service-area page as Fort Collins repair and striping. That URL 404'd.
+/asphalt-sealcoating-services-in-fort-collins-co-2 /service-area/fort-collins-co/ 301
+/asphalt-sealcoating-services-in-fort-collins-co-2/ /service-area/fort-collins-co/ 301
+
+/asphalt-sealcoating-services-in-loveland-co /services/seal-coating/ 301
+/asphalt-sealcoating-services-in-loveland-co/ /services/seal-coating/ 301
+/asphalt-maintenance-repair-in-loveland-co /services/maintenance-repair/ 301
+/asphalt-maintenance-repair-in-loveland-co/ /services/maintenance-repair/ 301
+/asphalt-striping-in-loveland-co /services/pavement-striping/ 301
+/asphalt-striping-in-loveland-co/ /services/pavement-striping/ 301
+
+/asphalt-sealcoating-services-in-greeley-co /services/seal-coating/ 301
+/asphalt-sealcoating-services-in-greeley-co/ /services/seal-coating/ 301
+/asphalt-striping-in-greeley-co /services/pavement-striping/ 301
+/asphalt-striping-in-greeley-co/ /services/pavement-striping/ 301
+/asphalt-crack-sealing-in-greeley-co /services/crack-sealing/ 301
+/asphalt-crack-sealing-in-greeley-co/ /services/crack-sealing/ 301
+
+# WP Accessibility stats archives were indexed. Send them home.
+/wpa-stats-type / 301
+/wpa-stats-type/ / 301
+/wpa-stats-type/* / 301
+
+# The old site 404'd /paving/. The service now exists.
+/paving /services/paving/ 301
+/paving/ /services/paving/ 301
+
+# Alias only. /privacy-policy/ itself is a real page.
+/privacy /privacy-policy/ 301
+/privacy/ /privacy-policy/ 301

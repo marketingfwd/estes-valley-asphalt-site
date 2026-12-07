@@ -1,0 +1,18 @@
+---
+import { business, telHref } from '../data/site';
+
+interface Props {
+  service?: string;
+  tone?: 'default' | 'on-dark';
+}
+
+const { service, tone = 'default' } = Astro.props;
+const estimate = service ? `/contact/?service=${service}` : '/contact/';
+const primary = tone === 'on-dark' ? 'btn btn-peach' : 'btn btn-primary';
+const secondary = tone === 'on-dark' ? 'btn btn-on-dark' : 'btn btn-secondary';
+---
+
+<div class="actions">
+  <a class={primary} href={estimate}>Get a free estimate</a>
+  <a class={secondary} href={telHref()}>Call {business.phoneDisplay}</a>
+</div>

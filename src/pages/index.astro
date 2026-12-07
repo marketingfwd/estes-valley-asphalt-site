@@ -1,0 +1,197 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Actions from '../components/Actions.astro';
+import Photo from '../components/Photo.astro';
+import { business, telHref } from '../data/site';
+import { services } from '../data/services';
+import { publishedCities } from '../data/cities';
+import { reviews } from '../data/reviews';
+import { shot } from '../data/gallery';
+import { reviewNodes } from '../lib/schema';
+import nextdoor from '../assets/awards/nextdoor-2025-faves-winner.png';
+import businessrate from '../assets/awards/businessrate-top-3-larimer-county.png';
+
+const sealBefore = shot('seal-before');
+const sealAfter = shot('seal-after');
+const crack = shot('crack-fill');
+const snow = shot('snow-commercial');
+
+const description =
+  'Estes Park asphalt maintenance and paving for driveways and small lots, plus seal coating, crack sealing, and snow removal. Call 970-412-4704.';
+---
+
+<Base
+  title="Estes Valley Asphalt | Seal and Save in Estes Park, CO"
+  description={description}
+  extraSchema={reviewNodes(reviews)}
+>
+  <section class="wrap hero" aria-labelledby="home-heading">
+    <div>
+      <p class="hero-script">Why pave?</p>
+      <h1 id="home-heading">Seal and save your Estes Park asphalt.</h1>
+      <p class="lede">
+        Over 20 years of asphalt maintenance for homes, resorts, HOAs, and commercial lots in Estes Park and across Northern Colorado.
+      </p>
+      <Actions />
+    </div>
+    <figure class="hero-figure">
+      <Photo
+        src={crack.src}
+        alt={crack.alt}
+        sizes="(min-width: 960px) 42vw, 100vw"
+        widths={[480, 768, 1024]}
+        priority={true}
+      />
+      <figcaption>{crack.caption}</figcaption>
+    </figure>
+  </section>
+
+  <div class="wrap">
+    <ul class="trust">
+      <li><strong>20+ years</strong><span>Hands-on local maintenance</span></li>
+      <li><strong>Homes and businesses</strong><span>Driveways through commercial lots</span></li>
+      <li><strong>7,500 feet</strong><span>Estes Park freeze-thaw and UV</span></li>
+      <li><strong>Free estimates</strong><span><a href={telHref()}>{business.phoneDisplay}</a></span></li>
+    </ul>
+  </div>
+
+  <section class="section wrap" aria-labelledby="story-heading">
+    <div class="split">
+      <div class="prose">
+        <h2 id="story-heading">Best in residential and commercial maintenance.</h2>
+        <p>
+          Estes Valley Asphalt of Estes Park, Colorado has more than 20 years of experience maintaining existing asphalt, including seal coating, crack filling, striping, and cleaning. We never trade quality for quantity. The crew is professional and friendly, and committed to the customer.
+        </p>
+        <p>
+          We are proud of a reputation for prompt, reliable, and affordable residential and commercial asphalt maintenance and repair. Customers call back when they need the work done again. No job is too large or too small.
+        </p>
+        <p>
+          <a href="/about/">About the company</a>
+        </p>
+      </div>
+      <div class="badges">
+        <Image
+          src={nextdoor}
+          alt="Nextdoor 2025 Neighborhood Faves badge"
+          width={128}
+          height={128}
+          layout="fixed"
+          format="webp"
+        />
+        <Image
+          src={businessrate}
+          alt="BusinessRate 2025 Top 3 asphalt contractor badge for Larimer County, Colorado"
+          width={112}
+          height={140}
+          layout="fixed"
+          format="webp"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="water-heading">
+    <div class="wrap split section">
+      <div class="prose">
+        <h2 id="water-heading">Water is what breaks asphalt.</h2>
+        <p>
+          The primary cause of asphalt failure is water penetrating the asphalt base. Oxidation begins shortly after the asphalt has been placed. Over time it becomes dry and brittle, and the aggregate starts wearing away. As water seeps into the cracks, the base material moves and settles, and the surface cracks.
+        </p>
+        <p>Call Estes Valley Asphalt and maintain your investment.</p>
+      </div>
+      <div class="compare">
+        <figure>
+          <Photo src={sealBefore.src} alt={sealBefore.alt} sizes="240px" widths={[250]} />
+          <figcaption class="caption">Before seal coating</figcaption>
+        </figure>
+        <figure>
+          <Photo src={sealAfter.src} alt={sealAfter.alt} sizes="240px" widths={[250]} />
+          <figcaption class="caption">After seal coating</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="services-heading">
+    <div class="section-head">
+      <h2 id="services-heading">Services</h2>
+      <p>Maintenance of the asphalt you already have, paving for driveways and small or medium lots, and Estes Park snow removal.</p>
+    </div>
+    <div class="cards services">
+      {
+        services.map((service) => (
+          <a class="card" href={`/services/${service.slug}/`}>
+            <h3>{service.name}</h3>
+            <p>{service.card}</p>
+            <span class="more">Learn more</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="snow-heading">
+    <div class="split">
+      <figure class="hero-figure">
+        <Photo
+          src={snow.src}
+          alt={snow.alt}
+          sizes="(min-width: 700px) 46vw, 100vw"
+          widths={[480, 768, 1200]}
+        />
+        <figcaption>{snow.caption}</figcaption>
+      </figure>
+      <div class="prose">
+        <h2 id="snow-heading">When the snow hits 4 inches, the trucks go out.</h2>
+        <p>
+          Flat-rate snow removal for Estes Park homes, vacation rentals, property managers, and commercial lots. The crew plows the drive and hand-shovels walkways, steps, and entries. A photo after the visit is available if you are out of town.
+        </p>
+        <p><a href="/services/snow-removal/">Estes Park snow removal</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="reviews-heading">
+    <div class="section-head">
+      <h2 id="reviews-heading">What customers have written</h2>
+      <p>Three notes from Estes Park customers, reprinted as they were written.</p>
+    </div>
+    <div class="quotes">
+      {
+        reviews.map((review) => (
+          <figure class="quote">
+            <blockquote>
+              <p>{review.quote}</p>
+            </blockquote>
+            <figcaption>
+              {review.name}, {review.place}
+              {review.note ? ` — ${review.note}` : ''}
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+    <p><a href="/reviews/">Read the testimonials</a></p>
+  </section>
+
+  <section class="section wrap" aria-labelledby="areas-heading">
+    <div class="section-head">
+      <h2 id="areas-heading">Where we work</h2>
+      <p>Based in Estes Park, and working the Northern Colorado cities named on the service-area page.</p>
+    </div>
+    <div class="cards">
+      {
+        publishedCities().map((city) => (
+          <a class="card" href={`/service-area/${city.slug}/`}>
+            <h3>
+              {city.name}, CO
+            </h3>
+            <p>{city.card}</p>
+            <span class="more">Local details</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import FaqList from '../components/FaqList.astro';
+import { faqGroups, faqs } from '../data/faqs';
+import { faqNode } from '../lib/schema';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'FAQ', href: '/faq/' },
+];
+
+const description =
+  'Answers from Estes Valley Asphalt on seal coating intervals, crack sealing, patching, striping, Estes Park snow removal, hours, and payment.';
+---
+
+<Base title="Asphalt and Snow Removal FAQ" description={description} crumbs={crumbs} extraSchema={[faqNode(faqs)]}>
+  <div class="wrap page-hero">
+    <p class="eyebrow">Questions</p>
+    <h1>Asphalt and snow removal FAQ</h1>
+    <p class="lede">
+      Seal coating, crack sealing, patching, paving, striping, Estes Park snow removal, hours, and payment. No prices or paving specifications are listed.
+    </p>
+    {
+      faqGroups.map((group) => (
+        <section class="section" style="padding-top: 1.25rem">
+          <h2>{group.title}</h2>
+          <FaqList items={faqs.filter((item) => item.group === group.id)} />
+        </section>
+      ))
+    }
+  </div>
+</Base>

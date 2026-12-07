@@ -1,0 +1,19 @@
+---
+import Actions from './Actions.astro';
+
+interface Props {
+  service?: string;
+}
+
+const { service } = Astro.props;
+---
+
+<section class="cta-band" aria-labelledby="cta-heading">
+  <div class="wrap cta-inner">
+    <div>
+      <h2 id="cta-heading">Call Estes Valley Asphalt and maintain your investment.</h2>
+      <p>Free estimates. No job is too large or too small. Monday–Saturday, 7AM–5PM.</p>
+    </div>
+    <Actions service={service} tone="on-dark" />
+  </div>
+</section>
